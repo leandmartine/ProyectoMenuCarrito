@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Menú - Burgers & Panchos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="no-print controls">
+        <button onclick="window.print()" class="btn-print">🖨️ Imprimir Menú (A4)</button>
+        <button onclick="toggleEditMode()" class="btn-edit" id="editBtn">✏️ Modo Edición: OFF</button>
+        <button onclick="exportForTV()" class="btn-tv">📺 Exportar para TV (1920x1080)</button>
+    </div>
+
+    <div class="menu-container">
+        <!-- Header -->
+        <div class="menu-header">
+            <div class="header-line"></div>
+            <div class="header-box">
+                <h1 contenteditable="true">MENÚ</h1>
+            </div>
+            <div class="header-line"></div>
+        </div>
+
+        <!-- BURGERS CARNE Section -->
+        <div class="section">
+            <div class="section-header">
+                <h3 contenteditable="true">BURGERS CARNE</h3>
+                <span contenteditable="true">– Schneck</span>
+                <div class="section-line"></div>
+            </div>
+            
+            <div class="menu-items" id="burgers-carne">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-number" contenteditable="true">1.</span>
+                        <span class="item-name" contenteditable="true">Burger</span>
+                        <span class="dots"></span>
+                        <span class="item-price" contenteditable="true">$220</span>
+                    </div>
+                    <div class="item-description" contenteditable="true">Queso muzzarella o cheddar, salsas y gustos</div>
+                    <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-number" contenteditable="true">2.</span>
+                        <span class="item-name" contenteditable="true">Burger Junior</span>
+                        <span class="dots"></span>
+                        <span class="item-price" contenteditable="true">$220</span>
+                    </div>
+                    <div class="item-description" contenteditable="true">Jamón, muzza, salsas y gustos</div>
+                    <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-number" contenteditable="true">3.</span>
+                        <span class="item-name" contenteditable="true">Burger Doble Junior</span>
+                        <span class="dots"></span>
+                        <span class="item-price" contenteditable="true">$270</span>
+                    </div>
+                    <div class="item-description" contenteditable="true">Jamón, muzza, salsas y gustos</div>
+                    <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-number" contenteditable="true">4.</span>
+                        <span class="item-name" contenteditable="true">Triple Carne</span>
+                        <span class="dots"></span>
+                        <span class="item-price" contenteditable="true">$370</span>
+                    </div>
+                    <div class="item-description" contenteditable="true">Jamón, muzza, panceta, salsas y gustos</div>
+                    <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                </div>
+            </div>
+            <button class="btn-add no-print" onclick="addItem('burgers-carne')">+ Agregar Producto</button>
+        </div>
+
+        <!-- PREMIUM 100% CARNE Section -->
+        <div class="section">
+            <div class="section-header">
+                <h3 contenteditable="true">PREMIUM 100% CARNE – XL Schneck</h3>
+                <div class="section-line"></div>
+            </div>
+            
+            <div class="menu-items" id="premium-carne">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-number" contenteditable="true">5.</span>
+                        <span class="item-name" contenteditable="true">Americana</span>
+                        <span class="dots"></span>
+                        <span class="item-price" contenteditable="true">$270 - Combo: $470</span>
+                    </div>
+                    <div class="item-description" contenteditable="true">Cheddar, panceta, papas Pays, barbacoa, salsas y gustos</div>
+                    <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-number" contenteditable="true">6.</span>
+                        <span class="item-name" contenteditable="true">Completa</span>
+                        <span class="dots"></span>
+                        <span class="item-price" contenteditable="true">$270 - Combo: $470</span>
+                    </div>
+                    <div class="item-description" contenteditable="true">Jamón, muzza, panceta, salsas y gustos</div>
+                    <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-number" contenteditable="true">7.</span>
+                        <span class="item-name" contenteditable="true">Doble</span>
+                        <span class="dots"></span>
+                        <span class="item-price" contenteditable="true">$320 - Combo: $520</span>
+                    </div>
+                    <div class="item-description" contenteditable="true">Jamón, muzza, panceta, cheddar, salsas y gustos</div>
+                    <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-number" contenteditable="true">8.</span>
+                        <span class="item-name" contenteditable="true">Bauru</span>
+                        <span class="dots"></span>
+                        <span class="item-price" contenteditable="true">$320 - Combo: $520</span>
+                    </div>
+                    <div class="item-description" contenteditable="true">Jamón, muzza, panceta, salsas y gustos</div>
+                    <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-number" contenteditable="true">9.</span>
+                        <span class="item-name" contenteditable="true">Chivito de lomo</span>
+                        <span class="dots"></span>
+                        <span class="item-price" contenteditable="true">$300 - Combo: $500</span>
+                    </div>
+                    <div class="item-description" contenteditable="true">Jamón, muzza, panceta, salsas y gustos</div>
+                    <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                </div>
+            </div>
+            <button class="btn-add no-print" onclick="addItem('premium-carne')">+ Agregar Producto</button>
+        </div>
+
+        <!-- Bottom Grid Section -->
+        <div class="bottom-grid">
+            <!-- CHORIZOS Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h3 contenteditable="true">CHORIZOS</h3>
+                    <div class="section-line-small"></div>
+                </div>
+                
+                <div class="menu-items" id="chorizos">
+                    <div class="menu-item-simple">
+                        <div class="simple-header">
+                            <span class="item-number" contenteditable="true">10.</span>
+                            <span class="item-name" contenteditable="true">Chori extra</span>
+                            <span class="dots-simple"></span>
+                            <span class="item-price" contenteditable="true">$240 - Combo: $430</span>
+                        </div>
+                        <div class="item-description-simple" contenteditable="true" placeholder="Agregar descripción (opcional)">Salsas y gustos</div>
+                        <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                    </div>
+
+                    <div class="menu-item-simple">
+                        <div class="simple-header">
+                            <span class="item-number" contenteditable="true">11.</span>
+                            <span class="item-name" contenteditable="true">Chori completo</span>
+                            <span class="dots-simple"></span>
+                            <span class="item-price" contenteditable="true">$300</span>
+                        </div>
+                        <div class="item-description-simple" contenteditable="true" placeholder="Agregar descripción (opcional)">Jamón, muzza, panceta, cheddar, salsas y gustos</div>
+                        <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                    </div>
+                </div>
+                <button class="btn-add no-print" onclick="addItem('chorizos', 'simple')">+ Agregar</button>
+            </div>
+
+            <!-- BEBIDAS Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h3 contenteditable="true">BEBIDAS</h3>
+                    <div class="section-line-small"></div>
+                </div>
+                
+                <div class="menu-items" id="bebidas">
+                    <div class="menu-item-simple">
+                        <div class="simple-header">
+                            <span class="item-number" contenteditable="true">12.</span>
+                            <span class="item-name" contenteditable="true">Refrescos</span>
+                            <span class="dots-simple"></span>
+                            <span class="item-price" contenteditable="true">$120</span>
+                        </div>
+                        <div class="item-description-simple" contenteditable="true" placeholder="Agregar descripción (opcional)"></div>
+                        <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                    </div>
+
+                    <div class="menu-item-simple">
+                        <div class="simple-header">
+                            <span class="item-number" contenteditable="true">13.</span>
+                            <span class="item-name" contenteditable="true">Agua</span>
+                            <span class="dots-simple"></span>
+                            <span class="item-price" contenteditable="true">$100</span>
+                        </div>
+                        <div class="item-description-simple" contenteditable="true" placeholder="Agregar descripción (opcional)"></div>
+                        <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                    </div>
+
+                    <div class="menu-item-simple">
+                        <div class="simple-header">
+                            <span class="item-number" contenteditable="true">14.</span>
+                            <span class="item-name" contenteditable="true">Agua saborizada</span>
+                            <span class="dots-simple"></span>
+                            <span class="item-price" contenteditable="true">$100</span>
+                        </div>
+                        <div class="item-description-simple" contenteditable="true" placeholder="Agregar descripción (opcional)"></div>
+                        <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                    </div>
+
+                    <div class="menu-item-simple">
+                        <div class="simple-header">
+                            <span class="item-number" contenteditable="true">15.</span>
+                            <span class="item-name" contenteditable="true">Moster</span>
+                            <span class="dots-simple"></span>
+                            <span class="item-price" contenteditable="true">$150</span>
+                        </div>
+                        <div class="item-description-simple" contenteditable="true" placeholder="Agregar descripción (opcional)"></div>
+                        <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                    </div>
+
+                    <div class="menu-item-simple">
+                        <div class="simple-header">
+                            <span class="item-number" contenteditable="true">16.</span>
+                            <span class="item-name" contenteditable="true">Cerveza</span>
+                            <span class="dots-simple"></span>
+                            <span class="item-price" contenteditable="true">$150</span>
+                        </div>
+                        <div class="item-description-simple" contenteditable="true" placeholder="Agregar descripción (opcional)"></div>
+                        <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                    </div>
+                </div>
+                <button class="btn-add no-print" onclick="addItem('bebidas', 'simple')">+ Agregar</button>
+            </div>
+
+            <!-- PAPAS Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h3 contenteditable="true">PAPAS</h3>
+                    <div class="section-line-small"></div>
+                </div>
+                
+                <div class="menu-items" id="papas">
+                    <div class="menu-item-simple">
+                        <div class="simple-header">
+                            <span class="item-number" contenteditable="true">17.</span>
+                            <span class="item-name" contenteditable="true">Porción de Papas</span>
+                            <span class="dots-simple"></span>
+                            <span class="item-price" contenteditable="true">$200</span>
+                        </div>
+                        <div class="item-description-simple" contenteditable="true" placeholder="Agregar descripción (opcional)"></div>
+                        <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                    </div>
+
+                    <div class="menu-item-simple">
+                        <div class="simple-header">
+                            <span class="item-number" contenteditable="true">18.</span>
+                            <span class="item-name" contenteditable="true">Porción de papas con cheddar</span>
+                            <span class="dots-simple"></span>
+                            <span class="item-price" contenteditable="true">$250</span>
+                        </div>
+                        <div class="item-description-simple" contenteditable="true" placeholder="Agregar descripción (opcional)"></div>
+                        <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                    </div>
+                </div>
+                <button class="btn-add no-print" onclick="addItem('papas', 'simple')">+ Agregar</button>
+            </div>
+        </div>
+
+        <!-- PANCHOS Section -->
+        <div class="section">
+            <div class="section-header">
+                <h3 contenteditable="true">PANCHOS</h3>
+                <div class="section-line-small"></div>
+            </div>
+            
+            <div class="menu-items panchos-layout" id="panchos">
+                <div class="menu-item-simple">
+                    <div class="simple-header">
+                        <span class="item-number" contenteditable="true">19.</span>
+                        <span class="item-name" contenteditable="true">Pancho largo Schneck</span>
+                        <span class="dots-simple"></span>
+                        <span class="item-price" contenteditable="true">$120</span>
+                    </div>
+                    <div class="item-description-simple" contenteditable="true" placeholder="Agregar descripción (opcional)">4 salsas</div>
+                    <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                </div>
+
+                <div class="menu-item-simple">
+                    <div class="simple-header">
+                        <span class="item-number" contenteditable="true">20.</span>
+                        <span class="item-name" contenteditable="true">Pancho completo</span>
+                        <span class="dots-simple"></span>
+                        <span class="item-price" contenteditable="true">$200 - Combo: $440</span>
+                    </div>
+                    <div class="item-description-simple" contenteditable="true" placeholder="Agregar descripción (opcional)">Jamón, muzza, panceta y salsas</div>
+                    <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                </div>
+
+                <div class="menu-item-simple">
+                    <div class="simple-header">
+                        <span class="item-number" contenteditable="true">21.</span>
+                        <span class="item-name" contenteditable="true">Pancho con muzza</span>
+                        <span class="dots-simple"></span>
+                        <span class="item-price" contenteditable="true">$160</span>
+                    </div>
+                    <div class="item-description-simple" contenteditable="true" placeholder="Agregar descripción (opcional)"></div>
+                    <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                </div>
+
+                <div class="menu-item-simple">
+                    <div class="simple-header">
+                        <span class="item-number" contenteditable="true">22.</span>
+                        <span class="item-name" contenteditable="true">Húngara</span>
+                        <span class="dots-simple"></span>
+                        <span class="item-price" contenteditable="true">$120</span>
+                    </div>
+                    <div class="item-description-simple" contenteditable="true" placeholder="Agregar descripción (opcional)"></div>
+                    <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                </div>
+
+                <div class="menu-item-simple">
+                    <div class="simple-header">
+                        <span class="item-number" contenteditable="true">23.</span>
+                        <span class="item-name" contenteditable="true">Húngara con muzza</span>
+                        <span class="dots-simple"></span>
+                        <span class="item-price" contenteditable="true">$160</span>
+                    </div>
+                    <div class="item-description-simple" contenteditable="true" placeholder="Agregar descripción (opcional)"></div>
+                    <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                </div>
+            </div>
+            <button class="btn-add no-print" onclick="addItem('panchos', 'simple')">+ Agregar</button>
+        </div>
+
+        <!-- POSTRES Section -->
+        <div class="section">
+            <div class="section-header">
+                <h3 contenteditable="true">POSTRES</h3>
+                <div class="section-line-small"></div>
+            </div>
+            
+            <div class="menu-items" id="postres">
+                <div class="menu-item-simple">
+                    <div class="simple-header">
+                        <span class="item-number" contenteditable="true">24.</span>
+                        <span class="item-name" contenteditable="true">Alfajores</span>
+                        <span class="dots-simple"></span>
+                        <span class="item-price" contenteditable="true">$100</span>
+                    </div>
+                    <div class="item-description-simple" contenteditable="true" placeholder="Agregar descripción (opcional)"></div>
+                    <button class="btn-delete no-print" onclick="deleteItem(this)">🗑️</button>
+                </div>
+            </div>
+            <button class="btn-add no-print" onclick="addItem('postres', 'simple')">+ Agregar</button>
+        </div>
+
+        <!-- Footer Note -->
+        <div class="footer-note">
+            <p contenteditable="true">Todos los combos incluyen papas refresco</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
